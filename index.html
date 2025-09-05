@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Quiz</title>
+</head>
+<body>
+  <h1>Simple Quiz</h1>
+  <div id="quiz"></div>
+  <button onclick="submitQuiz()">Submit</button>
+  <div id="result"></div>
+
+  <script>
+    let questions = [];
+
+    // Load questions from JSON file
+    fetch("questions.json")
+      .then(response => response.json())
+      .then(data => {
+        questions = data;
+        loadQuiz();
+      })
+      .catch(error => {
+        document.getElementById("quiz").innerHTML = "Error loading questions.";
+        console.error(error);
+      });
+
+    // Render quiz
+    function loadQuiz() {
+      const quizDiv = document.getElementById("quiz");
+      quizDiv.innerHTML = "";
+      questions.forEach((q, index) => {
+        const div = document.createElement("div");
+        div.innerHTML = `<p>${index + 1}. ${q.question}</p>`;
+        
+        if (q.type === "mcq") {
+          q.options.forEach(opt => {
+            div.innerHTML += `
+              <label>
+                <input type="radio" name="q${index}" value="${opt}">
+                ${opt}
+              </label><br>
+            `;
+          });
+        } else if (q.type === "short") {
+          div.innerHTML += `<input type="text" id="q${index}"><br>`;
+        }
+        quizDiv.appendChild(div);
+      });
+    }
+
+    // Submit answers
+    function submitQuiz() {
+      let score = 0;
+      questions.forEach((q, index) => {
+        if (q.type === "mcq") {
+          const selected = document.querySelector(`input[name="q${index}"]:checked`);
+          if (selected && selected.value === q.answer) {
+            score++;
+          }
+        } else if (q.type === "short") {
+          const ans = document.getElementById(`q${index}`).value.trim();
+          if (ans.toLowerCase() === q.answer.toLowerCase()) {
+            score++;
+          }
+        }
+      });
+      document.getElementById("result").innerText = `Your score: ${score}/${questions.length}`;
+    }
+  </script>
+</body>
+</html>
