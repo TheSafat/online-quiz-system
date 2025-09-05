@@ -15,5 +15,11 @@
     "question": "Which planet is known as the Red Planet?",
     "options": ["Earth", "Venus", "Mars", "Jupiter"],
     "answer": "Mars"
+  },
+  {
+    "type": "mcq",
+    "question": "Which planet is our Planet?",
+    "options": ["Earth", "Venus", "Mars", "Jupiter"],
+    "answer": "Earth"
   }
 ]
